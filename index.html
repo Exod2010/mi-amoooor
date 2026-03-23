@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Universo para ti 💫</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial;
+}
+
+#flor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+#mensaje {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 24px;
+    opacity: 0;
+    transition: 1s;
+}
+
+canvas {
+    display: none;
+}
+</style>
+
+</head>
+<body>
+
+<div id="flor">🌸</div>
+<div id="mensaje">Eres mi universo 💫</div>
+<canvas id="canvas"></canvas>
+
+<script>
+let flor = document.getElementById("flor");
+let canvas = document.getElementById("canvas");
+let ctx = canvas.getContext("2d");
+
+let estrellas = [];
+let mouseX = 0;
+let mouseY = 0;
+
+flor.onclick = function() {
+    flor.style.display = "none";
+    canvas.style.display = "block";
+    document.getElementById("mensaje").style.opacity = 1;
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    for (let i = 0; i < 200; i++) {
+        estrellas.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2
+        });
+    }
+
+    animar();
+};
+
+document.addEventListener("mousemove", function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+function animar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    estrellas.forEach(e => {
+        let dx = (mouseX - canvas.width / 2) * 0.0005;
+        let dy = (mouseY - canvas.height / 2) * 0.0005;
+
+        e.x += dx;
+        e.y += dy;
+
+        if (e.x < 0) e.x = canvas.width;
+        if (e.x > canvas.width) e.x = 0;
+        if (e.y < 0) e.y = canvas.height;
+        if (e.y > canvas.height) e.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.size, 0, Math.PI * 2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animar);
+}
+</script>
+
+</body>
+</html>
